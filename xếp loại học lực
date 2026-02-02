@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Xếp loại học lực</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #e3f2fd;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .box {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            width: 320px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+            color: #1976d2;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #1976d2;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0d47a1;
+        }
+
+        .result {
+            margin-top: 15px;
+            font-weight: bold;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Xếp loại học lực</h2>
+
+    <input type="number" id="toan" placeholder="Điểm Toán">
+    <input type="number" id="van" placeholder="Điểm Văn">
+    <input type="number" id="anh" placeholder="Điểm Anh">
+
+    <button onclick="xeploai()">Xếp loại</button>
+
+    <div class="result" id="ketqua"></div>
+</div>
+
+<script>
+    function xeploai() {
+        let toan = parseFloat(document.getElementById("toan").value);
+        let van = parseFloat(document.getElementById("van").value);
+        let anh = parseFloat(document.getElementById("anh").value);
+
+        if (isNaN(toan) || isNaN(van) || isNaN(anh)) {
+            document.getElementById("ketqua").innerText = "Vui lòng nhập đủ điểm!";
+            return;
+        }
+
+        let dtb = (toan + van + anh) / 3;
+        let hocluc = "";
+
+        if (dtb >= 8) hocluc = "Giỏi";
+        else if (dtb >= 6.5) hocluc = "Khá";
+        else if (dtb >= 5) hocluc = "Trung bình";
+        else hocluc = "Yếu";
+
+        document.getElementById("ketqua").innerText =
+            "Điểm TB: " + dtb.toFixed(2) + " - Học lực: " + hocluc;
+    }
+</script>
+
+</body>
+</html>
